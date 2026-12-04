@@ -19,7 +19,6 @@ use dashmap::DashMap;
 use diesel_async::AsyncPgConnection;
 use diesel_async::pooled_connection::AsyncDieselConnectionManager;
 use futures_util::{SinkExt, StreamExt};
-use mobc::Pool;
 use poise::serenity_prelude::colours::roles::BLUE;
 use poise::serenity_prelude::{Cache, CacheHttp, CreateMessage, GenericChannelId, Http, UserId};
 use rosu_pp::model::mods::rosu_mods::GameMode;
@@ -106,7 +105,7 @@ pub struct ScoresWs {
     pub cache: Arc<Cache>,
     pub http: Arc<Http>,
     pub osu_client: Arc<Osu>,
-    pub pool: Pool<AsyncDieselConnectionManager<AsyncPgConnection>>,
+    pub pool: deadpool::managed::Pool<AsyncDieselConnectionManager<AsyncPgConnection>>,
 }
 impl ScoresWs {
     pub async fn connect_websocket(&mut self) -> Result<(), Error> {

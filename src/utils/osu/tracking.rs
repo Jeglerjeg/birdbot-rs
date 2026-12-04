@@ -1,3 +1,4 @@
+use crate::Error;
 use crate::models::beatmaps::Beatmap;
 use crate::models::beatmapsets::Beatmapset;
 use crate::models::linked_osu_profiles::LinkedOsuProfile;
@@ -15,7 +16,6 @@ use crate::utils::osu::misc::{
 use crate::utils::osu::misc_format::{format_beatmap_link, format_footer, format_user_link};
 use crate::utils::osu::regex::get_beatmap_info;
 use crate::utils::osu::score_format::{format_minimal_score, format_new_score};
-use crate::{Error, Pool};
 use chrono::Utc;
 use dashmap::DashMap;
 use diesel_async::AsyncPgConnection;
@@ -70,7 +70,7 @@ pub struct OsuTracker {
     pub cache: Arc<Cache>,
     pub http: Arc<Http>,
     pub osu_client: Arc<Osu>,
-    pub pool: Pool<AsyncDieselConnectionManager<AsyncPgConnection>>,
+    pub pool: deadpool::managed::Pool<AsyncDieselConnectionManager<AsyncPgConnection>>,
 }
 impl OsuTracker {
     pub async fn tracking_loop(

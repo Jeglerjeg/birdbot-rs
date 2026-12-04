@@ -10,7 +10,6 @@ use diesel_async::pooled_connection::AsyncDieselConnectionManager;
 use diesel_async::{AsyncMigrationHarness, AsyncPgConnection};
 use diesel_migrations::{EmbeddedMigrations, MigrationHarness, embed_migrations};
 use metrics_exporter_prometheus::PrometheusBuilder;
-use mobc::Pool;
 use poise::serenity_prelude::{EventHandler, FullEvent, Token, async_trait};
 use rosu_v2::OsuBuilder;
 use rosu_v2::prelude::Osu;
@@ -32,7 +31,7 @@ pub const MIGRATIONS: EmbeddedMigrations = embed_migrations!();
 pub struct Data {
     time_started: DateTime<Utc>,
     osu_client: Arc<Osu>,
-    db_pool: Pool<AsyncDieselConnectionManager<AsyncPgConnection>>,
+    db_pool: deadpool::managed::Pool<AsyncDieselConnectionManager<AsyncPgConnection>>,
     http_client: reqwest::Client,
     songbird: Arc<songbird::Songbird>,
     tracker_tx: mpsc::UnboundedSender<TrackerCommand>,
@@ -187,7 +186,7 @@ async fn main() {
     let builder = PrometheusBuilder::new()
         .with_http_listener(SocketAddr::new(IpAddr::V4(Ipv4Addr::UNSPECIFIED), 9326));
 
-    rustls::crypto::ring::default_provider()
+    rustls::crypto::aws_lc_rs::default_provider()
         .install_default()
         .expect("Failed to install rustls crypto provider");
 
