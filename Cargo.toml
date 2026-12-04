@@ -38,7 +38,7 @@ aformat = "0.1"
 to-arraystring = { version = "0.2", features = ["nonzero_impls"] }
 tokio-tungstenite = "0.30"
 futures-util = "0.3"
-metrics-exporter-prometheus = "0.19"
+metrics-exporter-prometheus = "0.18"
 rustls = "0.23"
 foldhash = "0.2"
 tokio-util = { version = "0.7", features = ["time"] }
